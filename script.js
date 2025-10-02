@@ -1,6 +1,12 @@
-let playerScore = 0;
-let computerScore = 0;
+let score = JSON.parse(localStorage.getItem('score')) || {
+  playerScore: 0,
+  computerScore: 0,
+  draw: 0
+};
+
 let bestOf5Mode = false;
+
+updateScore();
 
 function playGame(playerMove) {
   const randomNumber = Math.random();
@@ -18,33 +24,31 @@ function playGame(playerMove) {
 
   if (playerMove === computerMove) {
     result = "Draw";
+    score.draw++;
   } else if (
     (playerMove === "Rock" && computerMove === "Scissors") ||
     (playerMove === "Paper" && computerMove === "Rock") ||
     (playerMove === "Scissors" && computerMove === "Paper")
   ) {
     result = "You Win";
-    playerScore++;
+    score.playerScore++;
   } else {
     result = "You Lose";
-    computerScore++;
+    score.computerScore++;
   }
 
   alert(`Opponent picked ${computerMove}. ${result}`);
   console.log(`Opponent picked ${computerMove}. ${result}`);
 
-  // update scores
-  document.getElementById(
-    "score"
-  ).innerText = `Player: ${playerScore} | Computer: ${computerScore}`;
+  updateScore();
 
   // if player clicks best of 5
   if (bestOf5Mode) {
-    if (playerScore === 3) {
+    if (score.playerScore === 3) {
       alert("Player Wins Best of 5!");
       reset(); // reset scores after game ends
       bestOf5Mode = false; // makes the best5 off
-    } else if (computerScore === 3) {
+    } else if (score.computerScore === 3) {
       alert("Computer Wins Best of 5!");
       reset();
       bestOf5Mode = false;
@@ -54,16 +58,18 @@ function playGame(playerMove) {
 
 // resets the scores
 function reset() {
-  playerScore = 0;
-  computerScore = 0;
-
-  document.getElementById(
-    "score"
-  ).innerText = `Player: ${playerScore} | Computer: ${computerScore}`;
+  score = { playerScore: 0, computerScore: 0, draw: 0 };
+  updateScore();
 }
 
 function best5() {
   bestOf5Mode = true; // enable best of 5
   reset(); // reset scores at start
   alert("Best of 5 started! First to 3 wins!");
+}
+
+function updateScore() {
+  document.getElementById("score").innerText =
+    `Player: ${score.playerScore} | Computer: ${score.computerScore} | Draw: ${score.draw}`;
+  localStorage.setItem("score", JSON.stringify(score));
 }
