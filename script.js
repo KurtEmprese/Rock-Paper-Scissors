@@ -1,11 +1,12 @@
+// load scoreboard
 let score = JSON.parse(localStorage.getItem('score')) || {
   playerScore: 0,
   computerScore: 0,
   draw: 0
 };
-
 let bestOf5Mode = false;
 
+// update scoreboard when page loads
 updateScore();
 
 function playGame(playerMove) {
@@ -40,6 +41,7 @@ function playGame(playerMove) {
   alert(`Opponent picked ${computerMove}. ${result}`);
   console.log(`Opponent picked ${computerMove}. ${result}`);
 
+  // update scoreboard + save
   updateScore();
 
   // if player clicks best of 5
@@ -68,6 +70,7 @@ function best5() {
   alert("Best of 5 started! First to 3 wins!");
 }
 
+// update scoreboard and save in local storage
 function updateScore() {
   document.getElementById("score").innerText =
     `Player: ${score.playerScore} | Computer: ${score.computerScore} | Draw: ${score.draw}`;
