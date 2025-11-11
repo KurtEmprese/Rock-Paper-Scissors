@@ -5,9 +5,11 @@ let score = JSON.parse(localStorage.getItem('score')) || {
   draw: 0
 };
 let bestOf5Mode = false;
+let history = loadHistory();
 
 // update scoreboard when page loads
 updateScore();
+renderHistory();
 
 function playGame(playerMove) {
   const randomNumber = Math.random();
@@ -41,8 +43,12 @@ function playGame(playerMove) {
   alert(`Opponent picked ${computerMove}. ${result}`);
   console.log(`Opponent picked ${computerMove}. ${result}`);
 
+  history.push({playerMove: `${playerMove}`, computerMove: `${computerMove}`, result: `${result}`});
+
   // update scoreboard + save
   updateScore();
+  renderHistory();
+  saveHistory()
 
   // if player clicks best of 5
   if (bestOf5Mode) {
@@ -61,7 +67,9 @@ function playGame(playerMove) {
 // resets the scores
 function reset() {
   score = { playerScore: 0, computerScore: 0, draw: 0 };
+  history = [];
   updateScore();
+  renderHistory();
 }
 
 function best5() {
@@ -70,9 +78,33 @@ function best5() {
   alert("Best of 5 started! First to 3 wins!");
 }
 
+//display match history
+function renderHistory() {
+  let historyHTML = '';
+
+  for (let i = 0; i < history.length; i++) {
+    const historyObject = history[i];
+    const {playerMove, computerMove, result} = historyObject;
+    const html = `<div>${result}</div> <div>Player ${playerMove} vs ${computerMove} Computer</div>`;
+    historyHTML += html;
+  }
+
+  document.querySelector('.js-history').innerHTML = historyHTML;
+
+}
+
 // update scoreboard and save in local storage
 function updateScore() {
   document.getElementById("score").innerText =
     `Player: ${score.playerScore} | Computer: ${score.computerScore} | Draw: ${score.draw}`;
   localStorage.setItem("score", JSON.stringify(score));
+}
+
+function loadHistory() {
+   const savedHistory = localStorage.getItem('history');
+  return savedHistory ? JSON.parse(savedHistory) : [];
+}
+
+function saveHistory() {
+  localStorage.setItem('history', JSON.stringify(history));
 }

@@ -5,10 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock Paper Scissors</title>
+    <!-- <link rel="stylesheet" href="output.css"> -->
 </head>
 
 <body>
-    <p>Rock Paper Scissors</p>
+    <p class="">Rock Paper Scissors</p>
 
     <p><button onclick="playGame('Rock')">Rock</button>
         <button onclick="playGame('Paper')">Paper</button>
@@ -16,13 +17,15 @@
         <button onclick="reset()">Reset</button>
     </p>
 
-
     <p id="score">Player: 0 | Computer: 0 | Draw: 0</p>
 
     <button onclick="best5()">Best of 5</button>
 
-    <script src="script.js"></script>
+    <p>Match History</p>
+    <hr>
+    <div class="js-history"></div>
 
+    <script src="script.js"></script>
 </body>
 
 </html>
